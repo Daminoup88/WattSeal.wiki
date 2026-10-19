@@ -16,7 +16,7 @@ The root binary spawns the UI as a **separate process**, so a UI crash can't tak
 
 ## Diagram
 
-- ![Overall architecture](https://github.com/Daminoup88/WattSeal/blob/main/resources/svg/overall_architecture.svg)
+![Overall architecture](https://github.com/Daminoup88/WattSeal/blob/main/resources/svg/overall_architecture.svg)
 
 ## Data flow
 
@@ -33,6 +33,37 @@ A background task averages raw per-second data older than 24 hours into hourly b
 
 Schema is versioned (`PRAGMA user_version`), the collector migrates on startup, the UI waits for the schema to be current before opening.
 
-## Singleton lock
+Only one collector can run against a given database, enforced via an OS file lock (`power_monitoring.db.collector.lock`).
 
-Only one collector can run against a given database, enforced via an OS file lock (`<db>.collector.lock`).
+## Prerequisites
+
+- **Rust** stable toolchain (version pinned in [`rust-toolchain.toml`](https://github.com/Daminoup88/WattSeal/blob/main/rust-toolchain.toml)).
+- On linux, install the build deps for the tray icon, not needed at runtime but required to build the Linux version:
+
+  ```bash
+  sudo apt install libgtk-3-dev pkg-config libxkbcommon-dev libwayland-dev
+  ```
+
+## Building from Source
+
+Clone the repository:
+```bash
+git clone https://github.com/daminoup88/wattseal.git
+```
+
+```bash
+cd wattseal
+```
+
+Debug build and run:
+```bash
+cargo run
+```
+
+Release build:
+```bash
+cargo build --release
+```
+
+> ⚠️ **Elevated privileges are required** to access hardware energy counters.
+> Run with administrator rights on Windows (you will be prompted to elevate), or use `sudo` on Linux.
