@@ -14,11 +14,17 @@ Install `libappindicator` or `libayatana-appindicator`. Without either, WattSeal
 
 **Where's my data stored?**
 
-`power_monitoring.db`, SQLite, next to the executable. Nothing leaves your machine unless you set up [MQTT](MQTT-Integration).
+`power_monitoring.db`, SQLite, in a per-OS folder (see [Where is my data](Platform-Support#where-is-my-data)). Nothing leaves your machine unless you set up [MQTT](MQTT-Integration).
+
+Open **Settings** → **Open data folder** to see the location, or override it with `--data-dir <PATH>` (data in the current directory is not migrated).
 
 **Where are the logs?**
 
-`collector.log` next to the executable.
+Open **Settings** → **Open log folder**. Logs are rotated, with the last 3 kept.
+
+**I lost my data after an update.**
+
+From WattSeal 1.0.* to 1.1.*, the database was moved from the binary directory to a per-OS folder. WattSeal migrates the old database automatically, but if you ran with `--data-dir` or moved the executable, it won't find it. Copy `power_monitoring.db` from the old location to the new one (see **Where is my data stored?** above).
 
 **Closing the window stops the app?**
 
@@ -34,4 +40,4 @@ NVIDIA, AMD, and Intel GPUs are supported, see [Platform Support](Platform-Suppo
 
 **How do I uninstall?**
 
-Delete the executable and `power_monitoring.db`. On Windows, if you installed the CPU driver, remove it first as Administrator: `WattSeal-windows.exe --uninstall-cpu-driver`.
+Delete the executable and `power_monitoring.db`. On Windows, if you installed the CPU driver, remove it first as Administrator: `WattSeal-windows.exe --uninstall-cpu-driver`, then you can uninstall it normally from the applications list.

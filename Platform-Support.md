@@ -6,7 +6,7 @@ What WattSeal measures directly vs. estimates, by OS and component. General inst
 |---|:---:|:---:|:---:|
 | CPU energy | ✅ | ✅ | Estimated |
 | NVIDIA GPU | ✅ | ✅ | ❌ |
-| AMD GPU | ✅ | ❌ | ❌ |
+| AMD GPU | ✅ | ✅ | ❌ |
 | Intel GPU | ✅ | ❌ | ❌ |
 | RAM, disk, network | Estimated | Estimated | Estimated |
 | Per-process breakdown | ✅ | ✅ | ✅ |
@@ -23,13 +23,23 @@ On Linux, root is needed each time WattSeal starts, to read the RAPL energy file
 |---|:---:|:---:|:---:|
 | CPU energy | Estimated | Estimated | Estimated |
 | NVIDIA GPU | ✅ | ✅ | ❌ |
-| AMD GPU | ✅ | ❌ | ❌ |
+| AMD GPU | ✅ | ✅ | ❌ |
 | Intel GPU | ✅ | ❌ | ❌ |
 | RAM, disk, network | Estimated | Estimated | Estimated |
 | Per-process breakdown | ✅ | ✅ | ✅ |
 | Auto start on login | ✅ | ❌ | ❌ |
 
 </details>
+
+## Where is my data?
+
+| OS | Data | Logs |
+|---|---|---|
+| Windows | `%LOCALAPPDATA%\WattSeal` | same |
+| macOS | `~/Library/Application Support/WattSeal` | same |
+| Linux | `~/.local/share/wattseal` | `~/.local/state/wattseal` |
+
+`--data-dir <PATH>` overrides it, with no migration of legacy data in the current directory.
 
 ## Rendering fallback
 

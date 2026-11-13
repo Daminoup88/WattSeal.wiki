@@ -6,7 +6,7 @@ Advanced usage, integrations, and internals. For install steps, see the **[READM
 
 | | |
 |---|---|
-| [Platform Support](Platform-Support) | What's measured directly vs. estimated, per OS |
+| [Platform Support](Platform-Support) | What's measured directly vs. estimated and data location, per OS |
 | [FAQ & Troubleshooting](FAQ-Troubleshooting) | Common issues, quick fixes |
 
 ## ⚙️ For advanced users

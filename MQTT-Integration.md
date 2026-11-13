@@ -6,7 +6,7 @@ WattSeal can publish live sensor data to any MQTT broker, alongside or instead o
 WattSeal --mqtt-addr <broker-ip>:<port>
 ```
 
-Flags: `--mqtt-id`, `--mqtt-unit`, `--mqtt-processes`, `--mqtt-user`, `--mqtt-pass`, `--mqtt-tls`. See [CLI Reference](CLI-Reference).
+Flags: `--mqtt-id`, `--mqtt-unit`, `--mqtt-user`, `--mqtt-pass`, `--mqtt-tls`. See [CLI Reference](CLI-Reference).
 
 ## Topic root
 
@@ -62,10 +62,6 @@ Missing values are `null`, never omitted, so the schema per topic stays stable.
 ## Units
 
 Raw microjoules by default. `--mqtt-unit wh` converts every energy field (components and processes) to watt-hours before publishing.
-
-## Process publishing
-
-`--mqtt-processes capped:N` (default `capped:10`) publishes the top N processes by energy. `--mqtt-processes off` disables the topic entirely.
 
 ## Broker
 

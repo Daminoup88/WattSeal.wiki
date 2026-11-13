@@ -16,8 +16,15 @@
 | Flag | Behavior |
 |---|---|
 | `--no-db` | Disables the local SQLite database |
+| `--data-dir <PATH>` | Overrides the default data directory and doesn't migrate legacy data in the current executable directory (see [Platform Support](Platform-Support#where-is-my-data)) |
 
 WattSeal needs at least one place to put data: local storage (default, on) or MQTT. Passing `--no-db` without `--mqtt-addr` refuses to start.
+
+## Processes
+
+| Flag | Behavior |
+|---|---|
+| `--process-limit <LIMIT>` | Top processes limit. Defaults to 10 or 0 when `--home-assistant` is set |
 
 ## MQTT
 
@@ -26,7 +33,6 @@ WattSeal needs at least one place to put data: local storage (default, on) or MQ
 | `--mqtt-addr <ADDRESS>` | Broker address, e.g. `192.168.1.10:1883`. Enables MQTT |
 | `--mqtt-id <ID>` | Topic prefix. Defaults to `wattseal_collector`. Requires `--mqtt-addr` |
 | `--mqtt-unit <uj\|wh>` | Unit for published energy values. Defaults to `uj` (microjoules) |
-| `--mqtt-processes <off\|capped:N>` | Per-process publishing. Defaults to `capped:10`, or `off` when `--home-assistant` is set |
 | `--mqtt-user <USER>` | Broker username |
 | `--mqtt-pass <PASS>` | Broker password |
 | `--mqtt-tls` | Use TLS for the broker connection |
@@ -50,7 +56,7 @@ WattSeal --headless --mqtt-addr 127.0.0.1:1883 --mqtt-unit wh
 
 Background mode, no local database, custom topic prefix, capped to top 5 processes:
 ```bash
-WattSeal --background --no-db --mqtt-addr 192.168.1.10:1883 --mqtt-id living-room-pc --mqtt-processes capped:5
+WattSeal --background --no-db --mqtt-addr 192.168.1.10:1883 --mqtt-id living-room-pc --process-limit 5
 ```
 
 Home Assistant, zero manual config needed on the HA side:
